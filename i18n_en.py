@@ -14,6 +14,9 @@ EN = {
     "計算方法說明":
         "How it works",
 
+    "網站正在更新或暫時故障，請稍後重新整理。":
+        "The site is updating or temporarily down. Please refresh in a minute.",
+
     # ---- main_page.py ----
     "❌ 「{name}」這一段暫時無法顯示，其他結果不受影響。":
         "❌ Couldn't show \"{name}\". The other results are not affected.",
