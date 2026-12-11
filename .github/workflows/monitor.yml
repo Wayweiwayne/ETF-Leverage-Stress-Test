@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '13 23 * * *'   # 23:13 UTC = 07:13 Taipei
   workflow_dispatch:
+  push:   # TEMP: one trial run from the work branch; removed before merge
+    branches: [claude/eloquent-lovelace-jzgzpv]
+    paths: ['.github/workflows/monitor.yml']
 
 permissions:
   contents: read
