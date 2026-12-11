@@ -52,6 +52,9 @@ class AppTests(unittest.TestCase):
         patcher = patch('market_data.load_history', side_effect=fake_history)
         self.load_history = patcher.start()
         self.addCleanup(patcher.stop)
+        patcher = patch('market_data.dividend_events', return_value=None)   # hermetic: no official dividend table
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def start(self, **query):
         at = AppTest.from_file(APP, default_timeout=120)

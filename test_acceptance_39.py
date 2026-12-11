@@ -727,6 +727,7 @@ class TerminologyTests(English, unittest.TestCase):
             st.cache_data.clear()
             stack.enter_context(patch("market_data.MIRROR_URL", new=""))
             stack.enter_context(patch("market_data.load_history", side_effect=fake_history))
+            stack.enter_context(patch("market_data.dividend_events", return_value=None))
             market_data._index_cache.update(at=float("-inf"), entries=None)
             for query in ({}, {"dca": "1"}):
                 with Recorder() as rec, patch("streamlit.set_page_config", wraps=st.set_page_config) as cfg, \
