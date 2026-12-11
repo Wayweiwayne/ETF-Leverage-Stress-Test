@@ -39,7 +39,8 @@ class AppHarness:
     def setUp(self):
         st.cache_data.clear()
         for target, kwargs in (("market_data.MIRROR_URL", {"new": ""}),
-                               ("market_data.load_history", {"side_effect": fake_history})):
+                               ("market_data.load_history", {"side_effect": fake_history}),
+                               ("market_data.dividend_events", {"return_value": None})):   # official table: unavailable
             patcher = patch(target, **kwargs)
             patcher.start()
             self.addCleanup(patcher.stop)

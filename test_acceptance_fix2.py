@@ -93,6 +93,9 @@ class TimeZoneTests(AppHarness, unittest.TestCase):
         patcher = patch("market_data.load_history", side_effect=history)
         patcher.start()
         self.addCleanup(patcher.stop)
+        patcher = patch("market_data.dividend_events", return_value=None)
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def test_simulation_really_has_no_taipei_zone(self):
         with no_time_zone_database():
